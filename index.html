@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Priyanshi ✦</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush: #f2c4ce;
+      --rose: #d4748a;
+      --deep: #8b3a4f;
+      --cream: #fdf6f0;
+      --warm: #f7e8d8;
+      --gold: #c9a96e;
+      --text: #3a1f2a;
+      --light-text: #9e6b7a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--rose);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--rose);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s;
+      opacity: 0.5;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--cream) 40%, var(--warm) 100%);
+      padding: 2rem;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .circle-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(242,196,206,0.35) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      animation: floatA 8s ease-in-out infinite;
+    }
+    .circle-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+      bottom: -150px; left: -100px;
+      animation: floatB 10s ease-in-out infinite;
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, 30px); }
+    }
+    @keyframes floatB {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -20px); }
+    }
+
+    .hero-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 300;
+      line-height: 0.9;
+      text-align: center;
+      color: var(--deep);
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light-text);
+      text-align: center;
+      max-width: 320px;
+      line-height: 2;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.4s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light-text);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--rose), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.4); opacity: 0.3; }
+    }
+
+    /* ─── ABOUT ─── */
+    .section {
+      padding: 8rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--deep);
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-portrait {
+      position: relative;
+    }
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--blush), var(--warm));
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.15) 20px,
+        rgba(255,255,255,0.15) 21px
+      );
+    }
+    .portrait-initial {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 300;
+      color: var(--deep);
+      opacity: 0.25;
+      font-style: italic;
+    }
+    .portrait-border {
+      position: absolute;
+      top: 14px; left: 14px;
+      right: -14px; bottom: -14px;
+      border: 1px solid var(--blush);
+      z-index: -1;
+      border-radius: 2px;
+    }
+
+    .about-text p {
+      font-size: 0.82rem;
+      line-height: 2.2;
+      color: var(--light-text);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+    }
+
+    .about-text .highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    /* ─── QUALITIES ─── */
+    .qualities-section {
+      background: linear-gradient(160deg, var(--warm) 0%, var(--cream) 100%);
+      padding: 8rem 2rem;
+    }
+    .qualities-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+
+    .quality-card {
+      padding: 3rem 2.5rem;
+      background: rgba(255,255,255,0.5);
+      transition: background 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .quality-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 2.5rem;
+      width: 30px; height: 1px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+    .quality-card:hover { background: rgba(255,255,255,0.85); }
+    .quality-card:hover::after { width: calc(100% - 5rem); }
+
+    .quality-num {
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .quality-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .quality-desc {
+      font-size: 0.75rem;
+      line-height: 2;
+      color: var(--light-text);
+      font-weight: 300;
+    }
+
+    /* ─── MEMORIES ─── */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin-top: 4rem;
+    }
+
+    .memory-card {
+      background: linear-gradient(135deg, var(--blush), var(--warm));
+      border-radius: 2px;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .memory-card:hover { transform: scale(1.02); }
+    .memory-card.large { grid-row: 1 / 3; min-height: 420px; }
+    .memory-card.alt { background: linear-gradient(135deg, var(--warm), #ffe4cc); }
+    .memory-card.dark { background: linear-gradient(135deg, var(--deep), var(--rose)); }
+    .memory-card.dark .memory-text,
+    .memory-card.dark .memory-label { color: rgba(255,255,255,0.9); }
+    .memory-card.dark .memory-label { color: rgba(255,255,255,0.5); }
+
+    .memory-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+    .memory-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .memory-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--deep);
+      line-height: 1.4;
+    }
+
+    /* ─── MESSAGE ─── */
+    .message-section {
+      padding: 8rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-section::before {
+      content: '✦';
+      position: absolute;
+      font-size: 30rem;
+      color: var(--blush);
+      opacity: 0.12;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: serif;
+      pointer-events: none;
+    }
+
+    .message-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--deep);
+      max-width: 800px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message-sign {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(212,116,138,0.15);
+    }
+    footer p {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--light-text);
+    }
+    footer .heart {
+      color: var(--rose);
+      display: inline-block;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .qualities-grid { grid-template-columns: 1fr; }
+      .memories-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .memory-card.large { grid-row: auto; min-height: 200px; grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle circle-1"></div>
+    <div class="hero-bg-circle circle-2"></div>
+    <p class="hero-tag">A space made for her ✦</p>
+    <h1 class="hero-name">Pri<em>yan</em>shi</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">Kind soul &nbsp;·&nbsp; Bright mind<br>Beautiful inside &amp; out</p>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <p class="section-label reveal">About Her</p>
+    <h2 class="section-title reveal">Someone truly <em>special</em></h2>
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <div class="portrait-frame">
+          <div class="portrait-initial">P</div>
+        </div>
+        <div class="portrait-border"></div>
+      </div>
+      <div class="about-text">
+        <span class="highlight reveal">"Some friendships feel like coming home — and that's exactly what Priyanshi feels like."</span>
+        <p class="reveal">Priyanshi is one of those rare people who lights up every room she walks into. With a warmth that's impossible to ignore and a laugh that's impossible to forget, she makes the world a better place just by being in it.</p>
+        <p class="reveal">Whether it's a tough day or a perfect afternoon, she's always there — the kind of friend who listens deeply, cares genuinely, and shows up without question. A true gem of a person.</p>
+        <p class="reveal">This little corner of the internet is dedicated to her — because she deserves to know just how wonderful she is.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITIES -->
+  <section class="qualities-section">
+    <div class="qualities-inner">
+      <p class="section-label reveal">What Makes Her, Her</p>
+      <h2 class="section-title reveal">Her most <em>beautiful</em> qualities</h2>
+      <div class="qualities-grid">
+        <div class="quality-card reveal">
+          <p class="quality-num">01</p>
+          <h3 class="quality-title">Incredibly Kind</h3>
+          <p class="quality-desc">Her kindness isn't just politeness — it's a deep, thoughtful generosity that she gives freely, without keeping score.</p>
+        </div>
+        <div class="quality-card reveal">
+          <p class="quality-num">02</p>
+          <h3 class="quality-title">Brilliantly Smart</h3>
+          <p class="quality-desc">Sharp, curious, and always thinking — Priyanshi has a way of seeing things others miss and saying things that stick with you long after.</p>
+        </div>
+        <div class="quality-card reveal">
+          <p class="quality-num">03</p>
+          <h3 class="quality-title">Effortlessly Fun</h3>
+          <p class="quality-desc">Adventures just seem to find her. Or maybe she finds them. Either way, any moment spent with her turns into a memory worth keeping.</p>
+        </div>
+        <div class="quality-card reveal">
+          <p class="quality-num">04</p>
+          <h3 class="quality-title">Fiercely Loyal</h3>
+          <p class="quality-desc">The kind of loyal that means she'll have your back even when it's inconvenient — the rarest and most precious kind.</p>
+        </div>
+        <div class="quality-card reveal">
+          <p class="quality-num">05</p>
+          <h3 class="quality-title">Deeply Empathetic</h3>
+          <p class="quality-desc">She doesn't just hear you — she truly feels with you. Her empathy is genuine, and it makes every conversation feel safe and seen.</p>
+        </div>
+        <div class="quality-card reveal">
+          <p class="quality-num">06</p>
+          <h3 class="quality-title">Wonderfully Herself</h3>
+          <p class="quality-desc">Authentically, unapologetically Priyanshi. She doesn't try to fit a mold — she's carved her own, and it's beautiful.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section class="section">
+    <p class="section-label reveal">Little Things</p>
+    <h2 class="section-title reveal">Things that remind me <em>of her</em></h2>
+    <div class="memories-grid">
+      <div class="memory-card large reveal">
+        <div class="memory-icon">🌸</div>
+        <p class="memory-label">Best Moments</p>
+        <p class="memory-text">Those long conversations that start at noon and somehow last until midnight</p>
+      </div>
+      <div class="memory-card reveal">
+        <div class="memory-icon">☕</div>
+        <p class="memory-label">Her Vibe</p>
+        <p class="memory-text">Cozy café energy, always</p>
+      </div>
+      <div class="memory-card alt reveal">
+        <div class="memory-icon">✨</div>
+        <p class="memory-label">Her Magic</p>
+        <p class="memory-text">Making ordinary days feel extraordinary</p>
+      </div>
+      <div class="memory-card dark reveal">
+        <div class="memory-icon">🎵</div>
+        <p class="memory-label">Her Superpower</p>
+        <p class="memory-text">Always knowing exactly what to say</p>
+      </div>
+      <div class="memory-card alt reveal">
+        <div class="memory-icon">🌙</div>
+        <p class="memory-label">Her Spirit</p>
+        <p class="memory-text">Wild dreams & steady heart</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="message-section">
+    <p class="message-quote reveal">
+      "You are the kind of person poems are written about,<br>
+      the kind of friend stories are told for,<br>
+      and the kind of soul the world is lucky to have."
+    </p>
+    <p class="message-sign reveal">With all the love in the world — your good friend ✦</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span class="heart">♥</span> for Priyanshi &nbsp;·&nbsp; You are so so loved</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button, .quality-card, .memory-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '20px'; cursor.style.height = '20px';
+        ring.style.width = '60px'; ring.style.height = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '12px'; cursor.style.height = '12px';
+        ring.style.width = '36px'; ring.style.height = '36px';
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
